@@ -1,5 +1,5 @@
 import { act, renderHook } from '@testing-library/react';
-import { type ReactNode, useContext } from 'react';
+import { type ReactNode, use } from 'react';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { STORAGE_KEY_TIMER_NUMERAL_FONT } from '@/lib/constants';
@@ -17,42 +17,42 @@ describe('TimerNumeralFontContext', () => {
   });
 
   it('defaults to "mono" when no stored value', () => {
-    const { result } = renderHook(() => useContext(TimerNumeralFontContext), { wrapper });
+    const { result } = renderHook(() => use(TimerNumeralFontContext), { wrapper });
     expect(result.current?.numeralFont).toBe('mono');
   });
 
   it('hydrates numeralFont from localStorage', () => {
     localStorage.setItem(STORAGE_KEY_TIMER_NUMERAL_FONT, JSON.stringify('sans'));
-    const { result } = renderHook(() => useContext(TimerNumeralFontContext), { wrapper });
+    const { result } = renderHook(() => use(TimerNumeralFontContext), { wrapper });
     expect(result.current?.numeralFont).toBe('sans');
   });
 
   it('updates state when setNumeralFont is called', () => {
-    const { result } = renderHook(() => useContext(TimerNumeralFontContext), { wrapper });
+    const { result } = renderHook(() => use(TimerNumeralFontContext), { wrapper });
     act(() => result.current?.setNumeralFont('sans'));
     expect(result.current?.numeralFont).toBe('sans');
   });
 
   it('persists to localStorage when setNumeralFont is called', () => {
-    const { result } = renderHook(() => useContext(TimerNumeralFontContext), { wrapper });
+    const { result } = renderHook(() => use(TimerNumeralFontContext), { wrapper });
     act(() => result.current?.setNumeralFont('sans'));
     expect(localStorage.getItem(STORAGE_KEY_TIMER_NUMERAL_FONT)).toBe('"sans"');
   });
 
   it('falls back to "mono" when stored value is malformed', () => {
     localStorage.setItem(STORAGE_KEY_TIMER_NUMERAL_FONT, JSON.stringify('serif'));
-    const { result } = renderHook(() => useContext(TimerNumeralFontContext), { wrapper });
+    const { result } = renderHook(() => use(TimerNumeralFontContext), { wrapper });
     expect(result.current?.numeralFont).toBe('mono');
   });
 
   it('falls back to "mono" when stored value is wrong type', () => {
     localStorage.setItem(STORAGE_KEY_TIMER_NUMERAL_FONT, JSON.stringify(true));
-    const { result } = renderHook(() => useContext(TimerNumeralFontContext), { wrapper });
+    const { result } = renderHook(() => use(TimerNumeralFontContext), { wrapper });
     expect(result.current?.numeralFont).toBe('mono');
   });
 
   it('applies a valid cross-tab storage event', () => {
-    const { result } = renderHook(() => useContext(TimerNumeralFontContext), { wrapper });
+    const { result } = renderHook(() => use(TimerNumeralFontContext), { wrapper });
     act(() => {
       window.dispatchEvent(
         new StorageEvent('storage', { key: STORAGE_KEY_TIMER_NUMERAL_FONT, newValue: JSON.stringify('sans') }),
@@ -62,7 +62,7 @@ describe('TimerNumeralFontContext', () => {
   });
 
   it('ignores a cross-tab storage event with an invalid value', () => {
-    const { result } = renderHook(() => useContext(TimerNumeralFontContext), { wrapper });
+    const { result } = renderHook(() => use(TimerNumeralFontContext), { wrapper });
     act(() => {
       window.dispatchEvent(
         new StorageEvent('storage', { key: STORAGE_KEY_TIMER_NUMERAL_FONT, newValue: JSON.stringify('serif') }),

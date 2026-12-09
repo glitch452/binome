@@ -34,7 +34,7 @@ const iconClass = (active: boolean) =>
   cn('size-4 shrink-0 transition-colors', active ? 'text-acc' : 'text-muted-foreground');
 
 export function TimerForm({ initialValues, onSubmit, onCancel, onDirtyChange }: TimerFormProps) {
-  const uid = useId();
+  const baseId = useId();
   const { prime, play } = useAudio();
 
   const {
@@ -89,11 +89,14 @@ export function TimerForm({ initialValues, onSubmit, onCancel, onDirtyChange }: 
   return (
     <form onSubmit={handleFormSubmit} className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
-        <Label htmlFor={`${uid}-name`} className="text-muted-foreground text-xs font-medium tracking-widest uppercase">
+        <Label
+          htmlFor={`${baseId}-name`}
+          className="text-muted-foreground text-xs font-medium tracking-widest uppercase"
+        >
           Name
         </Label>
         <Input
-          id={`${uid}-name`}
+          id={`${baseId}-name`}
           type="text"
           placeholder="Timer name"
           maxLength={TIMER_NAME_MAX_LENGTH}
@@ -124,13 +127,13 @@ export function TimerForm({ initialValues, onSubmit, onCancel, onDirtyChange }: 
                 <div className="flex items-center gap-3">
                   <Sun className={iconClass(field.value)} aria-hidden="true" />
                   <div className="flex flex-col gap-0.5">
-                    <Label htmlFor={`${uid}-flash`} className="cursor-pointer font-medium">
+                    <Label htmlFor={`${baseId}-flash`} className="cursor-pointer font-medium">
                       Flash Screen
                     </Label>
                     <p className="text-muted-foreground text-xs">Flash the screen for 3 seconds</p>
                   </div>
                 </div>
-                <Switch id={`${uid}-flash`} checked={field.value} onCheckedChange={field.onChange} />
+                <Switch id={`${baseId}-flash`} checked={field.value} onCheckedChange={field.onChange} />
               </div>
             </div>
           )}
@@ -146,14 +149,14 @@ export function TimerForm({ initialValues, onSubmit, onCancel, onDirtyChange }: 
                 <div className="flex items-center gap-3">
                   <Bell className={iconClass(soundField.value)} aria-hidden="true" />
                   <div className="flex flex-col gap-0.5">
-                    <Label htmlFor={`${uid}-sound`} className="cursor-pointer font-medium">
+                    <Label htmlFor={`${baseId}-sound`} className="cursor-pointer font-medium">
                       Play Sound
                     </Label>
                     <p className="text-muted-foreground text-xs">Repeat an alert tone</p>
                   </div>
                 </div>
                 <Switch
-                  id={`${uid}-sound`}
+                  id={`${baseId}-sound`}
                   checked={soundField.value}
                   onCheckedChange={(checked) => {
                     soundField.onChange(checked);
@@ -186,7 +189,7 @@ export function TimerForm({ initialValues, onSubmit, onCancel, onDirtyChange }: 
                     </Button>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Label htmlFor={`${uid}-soundrepeat`} className="shrink-0">
+                    <Label htmlFor={`${baseId}-soundrepeat`} className="shrink-0">
                       Repeat
                     </Label>
                     <Controller
@@ -194,7 +197,7 @@ export function TimerForm({ initialValues, onSubmit, onCancel, onDirtyChange }: 
                       control={control}
                       render={({ field }) => (
                         <Select value={field.value} onValueChange={(v) => field.onChange(parseInt(String(v), 10))}>
-                          <SelectTrigger id={`${uid}-soundrepeat`} aria-label="Sound repeat count">
+                          <SelectTrigger id={`${baseId}-soundrepeat`} aria-label="Sound repeat count">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -227,13 +230,13 @@ export function TimerForm({ initialValues, onSubmit, onCancel, onDirtyChange }: 
                 <div className="flex items-center gap-3">
                   <Hash className={iconClass(field.value)} aria-hidden="true" />
                   <div className="flex flex-col gap-0.5">
-                    <Label htmlFor={`${uid}-countup`} className="cursor-pointer font-medium">
+                    <Label htmlFor={`${baseId}-countup`} className="cursor-pointer font-medium">
                       Count Up
                     </Label>
                     <p className="text-muted-foreground text-xs">Count time since the timer ended</p>
                   </div>
                 </div>
-                <Switch id={`${uid}-countup`} checked={field.value} onCheckedChange={field.onChange} />
+                <Switch id={`${baseId}-countup`} checked={field.value} onCheckedChange={field.onChange} />
               </div>
             </div>
           )}
@@ -249,13 +252,13 @@ export function TimerForm({ initialValues, onSubmit, onCancel, onDirtyChange }: 
                 <div className="flex items-center gap-3">
                   <MessageSquareText className={iconClass(notifyField.value)} aria-hidden="true" />
                   <div className="flex flex-col gap-0.5">
-                    <Label htmlFor={`${uid}-notify`} className="cursor-pointer font-medium">
+                    <Label htmlFor={`${baseId}-notify`} className="cursor-pointer font-medium">
                       System Notification
                     </Label>
                     <p className="text-muted-foreground text-xs">Alert even in the background</p>
                   </div>
                 </div>
-                <Switch id={`${uid}-notify`} checked={notifyField.value} onCheckedChange={notifyField.onChange} />
+                <Switch id={`${baseId}-notify`} checked={notifyField.value} onCheckedChange={notifyField.onChange} />
               </div>
               {notifyEnabled ? (
                 <div className="mt-3 ml-7 flex flex-col gap-2">
@@ -303,13 +306,13 @@ export function TimerForm({ initialValues, onSubmit, onCancel, onDirtyChange }: 
                 <div className="flex items-center gap-3">
                   <EyeOff className={iconClass(field.value)} aria-hidden="true" />
                   <div className="flex flex-col gap-0.5">
-                    <Label htmlFor={`${uid}-hidename`} className="cursor-pointer font-medium">
+                    <Label htmlFor={`${baseId}-hidename`} className="cursor-pointer font-medium">
                       Hide timer name on timer page
                     </Label>
                     <p className="text-muted-foreground text-xs">Distraction-free countdown</p>
                   </div>
                 </div>
-                <Switch id={`${uid}-hidename`} checked={field.value} onCheckedChange={field.onChange} />
+                <Switch id={`${baseId}-hidename`} checked={field.value} onCheckedChange={field.onChange} />
               </div>
             </div>
           )}

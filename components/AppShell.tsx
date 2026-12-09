@@ -1,6 +1,6 @@
 'use client';
 
-import { useContext, useState } from 'react';
+import { use, useState } from 'react';
 
 import { BuildInfoFooter } from '@/components/shared/BuildInfoFooter';
 import { RunView } from '@/components/run-view/RunView';
@@ -12,7 +12,7 @@ import { useNotificationPermission } from '@/hooks/useNotificationPermission';
 import { useUpdateCheck } from '@/hooks/useUpdateCheck';
 
 export function AppShell() {
-  const activeTimer = useContext(ActiveTimerContext);
+  const activeTimer = use(ActiveTimerContext);
   const { update, dismissUpdate } = useUpdateCheck();
   const applyUpdate = useApplyUpdate();
   const [isApplyingUpdate, setIsApplyingUpdate] = useState(false);

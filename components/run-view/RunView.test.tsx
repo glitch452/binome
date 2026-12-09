@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { type ReactNode, useContext } from 'react';
+import { type ReactNode, use } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ActiveTimerContext, ActiveTimerProvider } from '@/contexts/ActiveTimerContext';
@@ -33,7 +33,7 @@ const TIMER: TimerConfig = {
 
 /** Test helper: renders a start button + RunView so tests can trigger start via click. */
 const RunViewWithStarter = () => {
-  const ctx = useContext(ActiveTimerContext);
+  const ctx = use(ActiveTimerContext);
   const { timers } = useTimerStore();
   return (
     <>

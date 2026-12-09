@@ -39,7 +39,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SerwistProvider
           swUrl="/sw.js"
           disable={process.env.NODE_ENV === 'development'}
-          // eslint-disable-next-line react/jsx-boolean-value -- SerwistProvider's reloadOnOnline default is true; the explicit false (no auto-reload on reconnect, protecting an in-memory running timer) must NOT be omitted
           reloadOnOnline={false}
           cacheOnNavigation
         >

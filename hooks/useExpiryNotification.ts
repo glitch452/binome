@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef } from 'react';
+import { use, useEffect, useRef } from 'react';
 
 import { ActiveTimerContext } from '@/contexts/ActiveTimerContext';
 import { getNotificationPermission, showExpiryNotification } from '@/lib/notifications';
@@ -19,7 +19,7 @@ import type { TimerStatus } from '@/types/timer';
  *     (`document.visibilityState === 'hidden'` or `!document.hasFocus()`)
  */
 export function useExpiryNotification(): void {
-  const activeTimer = useContext(ActiveTimerContext);
+  const activeTimer = use(ActiveTimerContext);
   const { getTimer } = useTimerStore();
   const prevStatusRef = useRef<TimerStatus>('idle');
 

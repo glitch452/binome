@@ -33,5 +33,5 @@ export function ActiveTimerProvider({ children }: { children: ReactNode }) {
     [countdown, start, isViewingRunView, backToList],
   );
 
-  return <ActiveTimerContext.Provider value={value}>{children}</ActiveTimerContext.Provider>;
+  return <ActiveTimerContext value={value}>{children}</ActiveTimerContext>;
 }

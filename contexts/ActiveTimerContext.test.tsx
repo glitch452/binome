@@ -1,5 +1,5 @@
 import { act, renderHook } from '@testing-library/react';
-import { type ReactNode, useContext } from 'react';
+import { type ReactNode, use } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ActiveTimerContext, ActiveTimerProvider } from './ActiveTimerContext';
@@ -18,19 +18,19 @@ describe('ActiveTimerContext', () => {
 
   describe('initial state', () => {
     it('exposes idle status initially', () => {
-      const { result } = renderHook(() => useContext(ActiveTimerContext), { wrapper });
+      const { result } = renderHook(() => use(ActiveTimerContext), { wrapper });
       expect(result.current?.state.status).toBe('idle');
     });
 
     it('exposes null configId initially', () => {
-      const { result } = renderHook(() => useContext(ActiveTimerContext), { wrapper });
+      const { result } = renderHook(() => use(ActiveTimerContext), { wrapper });
       expect(result.current?.state.configId).toBeNull();
     });
   });
 
   describe('controls', () => {
     it('starts a timer via context', () => {
-      const { result } = renderHook(() => useContext(ActiveTimerContext), { wrapper });
+      const { result } = renderHook(() => use(ActiveTimerContext), { wrapper });
       act(() => {
         result.current?.start('cfg-1', 10, false);
       });
@@ -38,7 +38,7 @@ describe('ActiveTimerContext', () => {
     });
 
     it('pauses a running timer via context', () => {
-      const { result } = renderHook(() => useContext(ActiveTimerContext), { wrapper });
+      const { result } = renderHook(() => use(ActiveTimerContext), { wrapper });
       act(() => {
         result.current?.start('cfg-1', 10, false);
       });
@@ -49,7 +49,7 @@ describe('ActiveTimerContext', () => {
     });
 
     it('resumes a paused timer via context', () => {
-      const { result } = renderHook(() => useContext(ActiveTimerContext), { wrapper });
+      const { result } = renderHook(() => use(ActiveTimerContext), { wrapper });
       act(() => {
         result.current?.start('cfg-1', 10, false);
       });
@@ -63,7 +63,7 @@ describe('ActiveTimerContext', () => {
     });
 
     it('resets a running timer via context', () => {
-      const { result } = renderHook(() => useContext(ActiveTimerContext), { wrapper });
+      const { result } = renderHook(() => use(ActiveTimerContext), { wrapper });
       act(() => {
         result.current?.start('cfg-1', 10, false);
       });
@@ -79,7 +79,7 @@ describe('ActiveTimerContext', () => {
 
   describe('backToList', () => {
     it('sets isViewingRunView to false', () => {
-      const { result } = renderHook(() => useContext(ActiveTimerContext), { wrapper });
+      const { result } = renderHook(() => use(ActiveTimerContext), { wrapper });
       act(() => {
         result.current?.start('cfg-1', 10, false);
       });
@@ -90,7 +90,7 @@ describe('ActiveTimerContext', () => {
     });
 
     it('stops the timer (status becomes idle)', () => {
-      const { result } = renderHook(() => useContext(ActiveTimerContext), { wrapper });
+      const { result } = renderHook(() => use(ActiveTimerContext), { wrapper });
       act(() => {
         result.current?.start('cfg-1', 10, false);
       });
@@ -101,7 +101,7 @@ describe('ActiveTimerContext', () => {
     });
 
     it('resets configId to null', () => {
-      const { result } = renderHook(() => useContext(ActiveTimerContext), { wrapper });
+      const { result } = renderHook(() => use(ActiveTimerContext), { wrapper });
       act(() => {
         result.current?.start('cfg-1', 10, false);
       });
@@ -112,7 +112,7 @@ describe('ActiveTimerContext', () => {
     });
 
     it('halts ticking after back navigation', () => {
-      const { result } = renderHook(() => useContext(ActiveTimerContext), { wrapper });
+      const { result } = renderHook(() => use(ActiveTimerContext), { wrapper });
       act(() => {
         result.current?.start('cfg-1', 10, false);
       });
