@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useContext, useEffect, useRef } from 'react';
+import { use, useCallback, useEffect, useRef } from 'react';
 import { Bell, Hash, MessageSquareText, Sun } from 'lucide-react';
 
 import { DisplayMenu } from '@/components/shared/DisplayMenu';
@@ -18,7 +18,7 @@ import { FlashOverlay } from './FlashOverlay';
 import { TimerControls } from './TimerControls';
 
 export function RunView() {
-  const activeTimer = useContext(ActiveTimerContext);
+  const activeTimer = use(ActiveTimerContext);
   const { getTimer } = useTimerStore();
   const { fontSize } = useTimerFontSize();
   const { numeralFont } = useTimerNumeralFont();

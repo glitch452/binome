@@ -19,5 +19,5 @@ export function TimerStoreProvider({ children }: { children: ReactNode }) {
     parse: parseTimerList,
     sync: true,
   });
-  return <TimerStoreContext.Provider value={{ timers, setTimers }}>{children}</TimerStoreContext.Provider>;
+  return <TimerStoreContext value={{ timers, setTimers }}>{children}</TimerStoreContext>;
 }

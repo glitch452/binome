@@ -1,6 +1,6 @@
 'use client';
 
-import { useContext, useState } from 'react';
+import { use, useState } from 'react';
 import { toast } from 'sonner';
 
 import { Plus } from 'lucide-react';
@@ -34,7 +34,7 @@ export function TimerList({
   isApplyingUpdate = false,
 }: TimerListProps = {}) {
   const { timers, deleteTimer, importTimers } = useTimerStore();
-  const activeTimer = useContext(ActiveTimerContext);
+  const activeTimer = use(ActiveTimerContext);
 
   const [aboutOpen, setAboutOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);

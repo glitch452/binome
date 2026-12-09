@@ -27,7 +27,7 @@ function parseStr(s: string): number {
 }
 
 export function DurationInput({ value, onChange, disabled = false }: DurationInputProps) {
-  const uid = useId();
+  const baseId = useId();
   const initial = secondsToHMS(value);
   const [hoursStr, setHoursStr] = useState(() => toDisplayStr(initial.hours));
   const [minutesStr, setMinutesStr] = useState(() => toDisplayStr(initial.minutes));
@@ -61,7 +61,7 @@ export function DurationInput({ value, onChange, disabled = false }: DurationInp
     <div className="flex items-start gap-2">
       <div className="flex flex-1 flex-col items-center gap-1">
         <Input
-          id={`${uid}-hours`}
+          id={`${baseId}-hours`}
           type="number"
           min={0}
           max={MAX_HOURS}
@@ -73,13 +73,13 @@ export function DurationInput({ value, onChange, disabled = false }: DurationInp
           className={inputClass}
           aria-label="Hours"
         />
-        <label htmlFor={`${uid}-hours`} className="text-muted-foreground cursor-pointer text-xs">
+        <label htmlFor={`${baseId}-hours`} className="text-muted-foreground cursor-pointer text-xs">
           hours
         </label>
       </div>
       <div className="flex flex-1 flex-col items-center gap-1">
         <Input
-          id={`${uid}-minutes`}
+          id={`${baseId}-minutes`}
           type="number"
           min={0}
           max={MAX_MINUTES_SECONDS}
@@ -91,13 +91,13 @@ export function DurationInput({ value, onChange, disabled = false }: DurationInp
           className={inputClass}
           aria-label="Minutes"
         />
-        <label htmlFor={`${uid}-minutes`} className="text-muted-foreground cursor-pointer text-xs">
+        <label htmlFor={`${baseId}-minutes`} className="text-muted-foreground cursor-pointer text-xs">
           minutes
         </label>
       </div>
       <div className="flex flex-1 flex-col items-center gap-1">
         <Input
-          id={`${uid}-seconds`}
+          id={`${baseId}-seconds`}
           type="number"
           min={0}
           max={MAX_MINUTES_SECONDS}
@@ -109,7 +109,7 @@ export function DurationInput({ value, onChange, disabled = false }: DurationInp
           className={inputClass}
           aria-label="Seconds"
         />
-        <label htmlFor={`${uid}-seconds`} className="text-muted-foreground cursor-pointer text-xs">
+        <label htmlFor={`${baseId}-seconds`} className="text-muted-foreground cursor-pointer text-xs">
           seconds
         </label>
       </div>

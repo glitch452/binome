@@ -78,7 +78,7 @@ describe('useExpiryNotification', () => {
       isViewingRunView: false,
       backToList: vi.fn(),
     };
-    return <ActiveTimerContext.Provider value={ctx}>{children}</ActiveTimerContext.Provider>;
+    return <ActiveTimerContext value={ctx}>{children}</ActiveTimerContext>;
   }
 
   beforeEach(() => {

@@ -33,5 +33,5 @@ export function TimerNumeralFontProvider({ children }: { children: ReactNode }) 
 
   const value = useMemo(() => ({ numeralFont, setNumeralFont }), [numeralFont, setNumeralFont]);
 
-  return <TimerNumeralFontContext.Provider value={value}>{children}</TimerNumeralFontContext.Provider>;
+  return <TimerNumeralFontContext value={value}>{children}</TimerNumeralFontContext>;
 }

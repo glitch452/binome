@@ -1,4 +1,4 @@
-import { useCallback, useContext } from 'react';
+import { use, useCallback } from 'react';
 
 import { TimerStoreContext } from '@/contexts/TimerStoreContext';
 import { TIMER_NAME_MAX_LENGTH } from '@/lib/constants';
@@ -40,7 +40,7 @@ export interface UseTimerStoreReturn {
 }
 
 export function useTimerStore(): UseTimerStoreReturn {
-  const ctx = useContext(TimerStoreContext);
+  const ctx = use(TimerStoreContext);
   if (!ctx) {
     throw new Error('useTimerStore must be used within a TimerStoreProvider');
   }

@@ -29,5 +29,5 @@ export function TimerFontSizeProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(() => ({ fontSize, setFontSize }), [fontSize, setFontSize]);
 
-  return <TimerFontSizeContext.Provider value={value}>{children}</TimerFontSizeContext.Provider>;
+  return <TimerFontSizeContext value={value}>{children}</TimerFontSizeContext>;
 }

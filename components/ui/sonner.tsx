@@ -1,6 +1,6 @@
 'use client';
 
-import { type ComponentProps, useContext } from 'react';
+import { type ComponentProps, use } from 'react';
 import { Toaster as Sonner } from 'sonner';
 
 import { ThemeContext } from '@/contexts/ThemeContext';
@@ -14,6 +14,6 @@ type ToasterProps = ComponentProps<typeof Sonner>;
  * @param props
  */
 export function Toaster(props: ToasterProps) {
-  const ctx = useContext(ThemeContext);
+  const ctx = use(ThemeContext);
   return <Sonner theme={ctx?.resolvedTheme ?? 'system'} {...props} />;
 }
