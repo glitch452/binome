@@ -27,7 +27,7 @@ and `specs/features/0004-pwa-offline.md`.
   `lucide-react` icons, `tw-animate-css`
 - State via React `useState`/`useReducer`/`useContext` only — no external state library
 - Persistence via a generic typed `useLocalStorage` hook
-- **Vitest 4** + React Testing Library (jsdom), Wallaby for in-editor feedback
+- **Vitest 5** + React Testing Library (jsdom), Wallaby for in-editor feedback
 - **ESLint 9** flat config extending `eslint-config-spartan` (with its `nextJs`/`react`/`vitest`/`testingLibraryReact`/
   `jsDoc`/`mdx`/`prettier` mixins), **Prettier** (+ `prettier-plugin-tailwindcss`), Husky + lint-staged + commitlint
 - **CI** via GitHub Actions (`.github/workflows/`); **Renovate** for dependency updates
