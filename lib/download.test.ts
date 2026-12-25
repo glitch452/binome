@@ -18,7 +18,6 @@ describe('download', () => {
     mockRevokeObjectURL = vi.fn();
     vi.stubGlobal('URL', { createObjectURL: mockCreateObjectURL, revokeObjectURL: mockRevokeObjectURL });
 
-    // eslint-disable-next-line @typescript-eslint/no-deprecated -- .bind captures the original before the spy replaces it; the deprecated overload is not invoked at runtime
     const realCreateElement = document.createElement.bind(document);
     vi.spyOn(document, 'createElement').mockImplementation(
       // The mock accepts a plain string; cast is required because createElement has overloaded signatures.

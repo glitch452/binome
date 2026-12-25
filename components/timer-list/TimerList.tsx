@@ -134,9 +134,7 @@ export function TimerList({
                   key={timer.id}
                   timer={timer}
                   index={i}
-                  isActive={
-                    activeTimer !== null && activeTimer.state.configId === timer.id && activeTimer.isViewingRunView
-                  }
+                  isActive={activeTimer?.state.configId === timer.id && activeTimer.isViewingRunView}
                   onEdit={openEdit}
                   onClone={openClone}
                   onDelete={handleDelete}
