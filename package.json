@@ -38,7 +38,7 @@
   },
   "dependencies": {
     "@base-ui/react": "1.10.0",
-    "@hookform/resolvers": "7.0.39",
+    "@hookform/resolvers": "7.1.0",
     "@serwist/next": "9.6.0",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
@@ -88,7 +88,7 @@
     "rimraf": "6.1.7",
     "semantic-release": "26.0.3",
     "tailwindcss": "4.3.5",
-    "tsx": "4.23.16",
+    "tsx": "4.23.17",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   },
